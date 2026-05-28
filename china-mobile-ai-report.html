@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AIOS Horizon — China Mobile, Huawei & the Experience of Tomorrow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&family=Bebas+Neue&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #1F1F1F;
+    --white: #f5f2ed;
+    --accent: #EAFF00;
+    --blue: #0a2fff;
+    --mid: #1a1a1a;
+    --muted: #6b6b6b;
+    --border: rgba(31,31,31,0.12);
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--white); color: var(--black); font-family: var(--font-body); font-size: 15px; line-height: 1.3; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 20px 48px; background: var(--white); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: var(--font-body); font-weight: 800; font-size: 15px; letter-spacing: -0.02em; color: var(--black); text-decoration: none; }
+  .nav-logo span { color: var(--blue); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--black); }
+  .nav-pill { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; background: var(--black); color: var(--white); padding: 8px 20px; border-radius: 999px; text-decoration: none; transition: background 0.2s; }
+  .nav-pill:hover { background: var(--blue); }
+
+  /* HERO */
+  .hero { min-height: 62vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 40px 40px; background: #1F1F1F; overflow: hidden; }
+  .hero-eyebrow { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: #EAFF00; margin-bottom: 20px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
+  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: 120px; font-weight: 400; line-height: 0.8; letter-spacing: -0.02em; color: var(--white); display: inline-block; transform: scaleX(1.25); transform-origin: left center; opacity: 0; animation: fadeUp 0.9s ease forwards 0.4s; }
+  .hero-title em { color: #EAFF00; font-style: normal; }
+  .hero-bottom { margin-top: 40px; opacity: 0; animation: fadeUp 0.9s ease forwards 0.7s; }
+  .hero-desc { max-width: 620px; font-family: var(--font-body); font-weight: 200; font-size: 25px; line-height: 1.2; letter-spacing: 0.01em; color: var(--white); margin-bottom: 40px; }
+  .hero-stat-row { display: flex; gap: 48px; margin-top: 40px; border-top: none; padding-top: 0; opacity: 0; animation: fadeUp 0.9s ease forwards 0.9s; }
+  .hero-stat-n { font-family: 'Bebas Neue', sans-serif; font-size: 50px; font-weight: 400; color: var(--white); letter-spacing: -0.7px; line-height: 1; }
+  .hero-stat-l { font-family: var(--font-mono); font-weight: 300; font-size: 10px; color: var(--white); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; max-width: 140px; line-height: 1.1; }
+
+  /* SECTIONS */
+  .section { padding: 120px 48px; }
+  .section-black { background: var(--black); color: var(--white); }
+  .section-blue { background: var(--blue); color: var(--white); }
+  .section-pink { background: var(--accent); color: var(--black); }
+  .section-num { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .section-black .section-num, .section-blue .section-num { color: rgba(245,242,237,0.6); }
+  .section-pink .section-num { color: rgba(31,31,31,0.6); }
+  .section-heading { font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 5vw, 72px); font-weight: 400; line-height: 0.95; letter-spacing: -0.02em; margin-bottom: 0; }
+  .section-heading em { font-style: normal; color: var(--accent); }
+  .section-black .section-heading { color: var(--white); }
+  .section-blue .section-heading { color: var(--white); }
+  .section-blue .section-heading em { color: var(--accent); }
+  .section-pink .section-heading em { color: var(--blue); }
+
+  /* LAYOUT */
+  .col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .col3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  .intro-text { font-family: var(--font-body); font-weight: 200; font-size: 20px; line-height: 1.2; letter-spacing: 0.01em; color: var(--muted); max-width: 640px; margin-top: 40px; margin-bottom: 18px; }
+  .intro-text-white { color: rgba(245,242,237,0.7); }
+  .body-text { font-family: var(--font-body); font-weight: 200; font-size: 15px; line-height: 1.3; letter-spacing: 0.01em; color: var(--muted); margin-bottom: 18px; }
+  .body-text-white { color: rgba(245,242,237,0.65); }
+  .divider { border: none; border-top: 0.5px solid var(--border); margin: 2rem 0; }
+  .divider-dark { border-top-color: rgba(245,242,237,0.1); }
+
+  /* BIG STATS */
+  .stat-col { display: flex; flex-direction: column; }
+  .big-stat { border-top: none; padding: 0 0 32px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 40px; }
+  .big-stat-n { font-family: 'Bebas Neue', sans-serif; font-size: 100px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; }
+  .big-stat-label { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.2; }
+  .big-stat-sub { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.2; color: var(--muted); }
+
+  /* INSIGHT CARDS — dark grid */
+  .insight-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; background: rgba(245,242,237,0.08); margin-top: 40px; }
+  .insight-card { background: var(--mid); padding: 40px 32px; border-top: 3px solid transparent; transition: border-color 0.2s; }
+  .insight-card:hover { border-top-color: var(--accent); }
+  .insight-num { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .insight-title { font-family: 'Bebas Neue', sans-serif; font-size: 25px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; color: var(--white); margin-bottom: 16px; }
+  .insight-body { font-family: var(--font-body); font-weight: 200; font-size: 15px; line-height: 1.3; letter-spacing: 0.01em; color: rgba(245,242,237,0.65); }
+  .insight-tag { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(245,242,237,0.4); margin-top: 16px; }
+
+  /* NUANCE LIST */
+  .nuance-list { list-style: none; margin-top: 40px; }
+  .nuance-item { display: flex; gap: 24px; padding: 24px 0; border-bottom: 0.5px solid var(--border); }
+  .nuance-item:first-child { border-top: 0.5px solid var(--border); }
+  .nuance-marker { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--blue); min-width: 100px; flex-shrink: 0; padding-top: 3px; }
+  .nuance-content-title { font-family: 'Bebas Neue', sans-serif; font-size: 20px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; margin-bottom: 8px; }
+  .nuance-content-body { font-family: var(--font-body); font-weight: 200; font-size: 15px; line-height: 1.3; letter-spacing: 0.01em; color: var(--muted); }
+
+  /* OEM COMPARE */
+  .oem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: rgba(31,31,31,0.08); margin-top: 40px; }
+  .oem-card { background: var(--white); padding: 40px 36px; border-top: 3px solid var(--border); transition: border-color 0.2s; }
+  .oem-card:hover { border-top-color: var(--blue); }
+  .oem-card.dark-card { background: var(--mid); border-top-color: var(--accent); }
+  .oem-card.dark-card:hover { border-top-color: var(--white); }
+  .oem-label { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .oem-card.dark-card .oem-label { color: rgba(245,242,237,0.55); }
+  .oem-name { font-family: 'Bebas Neue', sans-serif; font-size: 50px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; color: var(--black); margin-bottom: 8px; }
+  .oem-card.dark-card .oem-name { color: var(--white); }
+  .oem-os { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--blue); margin-bottom: 20px; }
+  .oem-card.dark-card .oem-os { color: var(--accent); }
+  .oem-body { font-family: var(--font-body); font-weight: 200; font-size: 15px; line-height: 1.3; letter-spacing: 0.01em; color: var(--muted); margin-bottom: 20px; }
+  .oem-card.dark-card .oem-body { color: rgba(245,242,237,0.65); }
+  .feat-list { list-style: none; }
+  .feat-list li { display: flex; justify-content: space-between; gap: 20px; padding: 9px 0; border-bottom: 0.5px solid var(--border); font-size: 15px; line-height: 1.3; }
+  .oem-card.dark-card .feat-list li { border-color: rgba(245,242,237,0.08); }
+  .feat-list li:last-child { border-bottom: none; }
+  .feat-name { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--black); flex-shrink: 0; }
+  .oem-card.dark-card .feat-name { color: var(--white); }
+  .feat-desc { font-family: var(--font-body); font-weight: 200; font-size: 15px; color: var(--muted); text-align: right; line-height: 1.3; }
+  .oem-card.dark-card .feat-desc { color: rgba(245,242,237,0.55); }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .tag { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 0.5px solid var(--border); color: var(--muted); }
+  .oem-card.dark-card .tag { border-color: rgba(245,242,237,0.15); color: rgba(245,242,237,0.5); }
+
+  /* TOUCHPOINT TIMELINE */
+  .tp-timeline { margin-top: 40px; }
+  .tp-row { display: flex; gap: 32px; padding: 32px 0; border-bottom: 0.5px solid rgba(245,242,237,0.1); align-items: flex-start; transition: padding-left 0.25s; }
+  .tp-row:hover { padding-left: 10px; }
+  .tp-row:last-child { border-bottom: none; }
+  .tp-icon { width: 40px; height: 40px; border-radius: 8px; background: rgba(245,242,237,0.06); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .tp-content { flex: 1; }
+  .tp-title { font-family: 'Bebas Neue', sans-serif; font-size: 25px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; color: var(--white); margin-bottom: 8px; }
+  .tp-now { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .tp-body { font-family: var(--font-body); font-weight: 200; font-size: 15px; line-height: 1.3; letter-spacing: 0.01em; color: rgba(245,242,237,0.65); max-width: 640px; }
+  .tp-future { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(245,242,237,0.4); margin-top: 10px; line-height: 1.5; }
+
+  /* TOMORROW SECTION */
+  .tomorrow-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: rgba(31,31,31,0.08); margin-top: 40px; }
+  .tomorrow-card { background: var(--black); padding: 40px 36px; border-top: 3px solid transparent; }
+  .tomorrow-card.a { border-top-color: var(--accent); }
+  .tomorrow-card.b { border-top-color: var(--blue); }
+  .tomorrow-label { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(245,242,237,0.55); margin-bottom: 12px; }
+  .tomorrow-title { font-family: 'Bebas Neue', sans-serif; font-size: 30px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; color: var(--white); margin-bottom: 16px; }
+  .tomorrow-body { font-family: var(--font-body); font-weight: 200; font-size: 15px; line-height: 1.3; letter-spacing: 0.01em; color: rgba(245,242,237,0.65); }
+
+  /* QUOTE */
+  .quote-section { padding: 120px 48px; background: var(--blue); text-align: center; }
+  .quote-text { font-family: 'Bebas Neue', sans-serif; font-size: clamp(35px, 4vw, 55px); font-weight: 400; color: var(--white); line-height: 1; letter-spacing: -0.02em; max-width: 900px; margin: 0 auto 24px; }
+  .quote-attr { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(245,242,237,0.55); }
+
+  /* ECOSYSTEM VISUAL */
+  .ecosystem-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: rgba(245,242,237,0.08); margin-top: 40px; }
+  .eco-cell { background: var(--mid); padding: 32px 24px; text-align: center; }
+  .eco-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+  .eco-name { font-family: 'Bebas Neue', sans-serif; font-size: 20px; font-weight: 400; letter-spacing: -0.02em; color: var(--white); margin-bottom: 8px; }
+  .eco-now { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.04em; color: rgba(245,242,237,0.5); text-transform: uppercase; line-height: 1.4; margin-bottom: 8px; }
+  .eco-future { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.04em; color: var(--accent); text-transform: uppercase; line-height: 1.4; }
+
+  /* SUPER APP TABLE */
+  .app-table { width: 100%; border-collapse: collapse; margin-top: 40px; }
+  .app-table tr { border-bottom: 0.5px solid var(--border); }
+  .app-table tr:first-child { border-top: 0.5px solid var(--border); }
+  .app-table td { padding: 20px 0; vertical-align: top; }
+  .app-table td:first-child { width: 160px; padding-right: 40px; }
+  .app-name-sm { font-family: 'Bebas Neue', sans-serif; font-size: 20px; font-weight: 400; letter-spacing: -0.02em; color: var(--black); line-height: 1; }
+  .app-mau { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: #EAFF00; margin-top: 4px; }
+  .app-role { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .app-desc-sm { font-family: var(--font-body); font-weight: 200; font-size: 15px; line-height: 1.3; letter-spacing: 0.01em; color: var(--muted); max-width: 600px; }
+
+  /* FOOTER */
+  footer { background: var(--black); color: var(--white); padding: 80px 48px 48px; }
+  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 80px; }
+  .footer-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(60px, 6vw, 120px); font-weight: 400; letter-spacing: -0.02em; line-height: 0.8; max-width: 500px; }
+  .footer-title em { color: var(--accent); font-style: normal; }
+  .footer-info { font-family: var(--font-mono); font-weight: 300; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(245,242,237,0.55); line-height: 1.8; text-align: right; }
+  .footer-bottom { border-top: 1px solid rgba(245,242,237,0.08); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-family: var(--font-mono); font-weight: 300; font-size: 10px; color: rgba(245,242,237,0.6); letter-spacing: 0.05em; text-transform: uppercase; }
+  .footer-nav { display: flex; gap: 32px; }
+  .footer-nav a { font-family: var(--font-mono); font-weight: 300; font-size: 10px; color: rgba(245,242,237,0.65); text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .footer-nav a:hover { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; margin-bottom: 18px; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 80px 24px 40px; }
+    .hero-title { font-size: 64px; }
+    .section { padding: 80px 24px; }
+    .col2, .col3, .oem-grid, .insight-grid, .tomorrow-grid, .ecosystem-grid { grid-template-columns: 1fr; }
+    .hero-stat-row { flex-wrap: wrap; gap: 24px; }
+    .footer-top { flex-direction: column; gap: 40px; }
+    .footer-info { text-align: left; }
+    .footer-bottom { flex-direction: column; gap: 16px; align-items: flex-start; }
+    .nuance-item { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>●</span> AIOS Horizon</a>
+  <ul class="nav-links">
+    <li><a href="#users">Users</a></li>
+    <li><a href="#nuance">Culture</a></li>
+    <li><a href="#ecosystem">Ecosystem</a></li>
+    <li><a href="#oems">OEMs</a></li>
+    <li><a href="#touchpoints">Touchpoints</a></li>
+    <li><a href="#tomorrow">Tomorrow</a></li>
+  </ul>
+  <a class="nav-pill" href="#users">Read the report ↓</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Research Report · May 2026 · China Mobile · AIOS &amp; the Experience of Tomorrow</div>
+  <h1 class="hero-title">
+    The AIOS<br>
+    <em>Horizon</em>
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      Chinese mobile users, Huawei and the race to build proactive AI that knows what you need before you ask — across every screen, wearable, and dashboard.
+    </p>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <div class="hero-stat-n">1.1B</div>
+        <div class="hero-stat-l">WeChat MAUs — the super app benchmark</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-n">1B+</div>
+        <div class="hero-stat-l">HarmonyOS connected devices</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-n">50%</div>
+        <div class="hero-stat-l">AI phones projected share in China by 2027</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-n">92%</div>
+        <div class="hero-stat-l">Chinese users on Alipay or WeChat Pay</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 01: USER BEHAVIOUR -->
+<section class="section" id="users">
+  <div class="section-num reveal">01 — Chinese mobile user behaviour</div>
+  <h2 class="section-heading reveal reveal-delay-1">A different <em style="color:#0a2fff;">digital universe</em></h2>
+
+  <div class="col2 reveal reveal-delay-2">
+    <div>
+      <p class="intro-text">China's mobile ecosystem is not a variation on the Western model — it is a structurally distinct system that evolved behind the Great Firewall into something far more integrated, transactional, and socially embedded than anything outside its borders.</p>
+      <p class="body-text">Chinese users spend on average over 7 hours per day on mobile. The question is never "which app for which task" — it's which super-app ecosystem to stay inside. WeChat, with 1.41 billion MAUs by Q3 2025, functions as operating system, social layer, payment rail, and commerce platform simultaneously. Leaving it to complete a task is friction most users simply won't accept.</p>
+      <p class="body-text">Short video dominates attention. Douyin reached 904 million MAUs in 2025, used by 83% of all internet users. The feed is the interface: commerce, news, entertainment, and product discovery all surface within a single scroll. Xiaohongshu (RedNote) reaches 300 million users and has displaced search engines for product research among urban Gen Z — over 60% of Chinese consumers consult peer reviews before purchase.</p>
+      <p class="body-text">Mobile payments are functionally universal. Nearly 92% of Chinese users actively use Alipay or WeChat Pay, which together handle over 90% of Chinese mobile payments. Cash is alien to anyone under 40. The payment layer is so embedded it's invisible — which is the point.</p>
+    </div>
+    <div class="stat-col">
+      <div class="big-stat">
+        <div class="big-stat-n">817M</div>
+        <div class="big-stat-label">Mobile internet users in China</div>
+        <div class="big-stat-sub">SCMP China Internet Report</div>
+      </div>
+      <div class="big-stat">
+        <div class="big-stat-n">7hrs</div>
+        <div class="big-stat-label">Average daily mobile screen time</div>
+        <div class="big-stat-sub">China digital media average</div>
+      </div>
+      <div class="big-stat">
+        <div class="big-stat-n">65%</div>
+        <div class="big-stat-label">Gen Z use AI tools for product research</div>
+        <div class="big-stat-sub">Accio China Youth Trends 2025</div>
+      </div>
+      <div class="big-stat">
+        <div class="big-stat-n">52%</div>
+        <div class="big-stat-label">Prefer domestic brands over imports</div>
+        <div class="big-stat-sub">Guochao cultural pride trend</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 02: SUPER APPS -->
+<section class="section section-black" id="ecosystem">
+  <div class="section-num reveal">02 — The super app ecosystem</div>
+  <h2 class="section-heading reveal reveal-delay-1" style="color:var(--white);">Ten apps that <em>run daily life</em></h2>
+  <p class="intro-text intro-text-white reveal reveal-delay-2">If your brand requires Chinese users to leave their preferred ecosystem, you have already lost them. China's top 10 apps aren't just popular — they are the infrastructure of daily existence.</p>
+
+  <table class="app-table reveal reveal-delay-3">
+    <tr>
+      <td><div class="app-name-sm" style="color:var(--white);">WeChat</div><div class="app-mau">1.41B MAUs</div></td>
+      <td><div class="app-role" style="color:rgba(245,242,237,0.5);">Super app / OS of life</div><div class="app-desc-sm" style="color:rgba(245,242,237,0.65);">Messaging, payments, social feed, mini-programs, e-commerce, taxi, appointments. Used by 91.8% of all internet users. The definitive example of a platform as ambient infrastructure rather than a destination.</div></td>
+    </tr>
+    <tr>
+      <td><div class="app-name-sm" style="color:var(--white);">Douyin</div><div class="app-mau">904M MAUs</div></td>
+      <td><div class="app-role" style="color:rgba(245,242,237,0.5);">Short video + commerce + search</div><div class="app-desc-sm" style="color:rgba(245,242,237,0.65);">The feed has replaced search as the primary product discovery channel. Commerce, entertainment, and local information surface in a single scroll. Used by 83% of internet users. Algorithm-driven relevance at a level Western platforms are still trying to replicate.</div></td>
+    </tr>
+    <tr>
+      <td><div class="app-name-sm" style="color:var(--white);">Alipay</div><div class="app-mau">926M MAUs</div></td>
+      <td><div class="app-role" style="color:rgba(245,242,237,0.5);">Financial super app</div><div class="app-desc-sm" style="color:rgba(245,242,237,0.65);">Payments, insurance, investments, utility bills, government services, travel booking. 50+ currency options. Along with WeChat Pay, handles over 90% of Chinese mobile payments.</div></td>
+    </tr>
+    <tr>
+      <td><div class="app-name-sm" style="color:var(--white);">Xiaohongshu</div><div class="app-mau">300M MAUs</div></td>
+      <td><div class="app-role" style="color:rgba(245,242,237,0.5);">Social commerce + peer review</div><div class="app-desc-sm" style="color:rgba(245,242,237,0.65);">The dominant product research platform for Gen Z urban consumers. Detailed user-generated reviews, lifestyle content, and authentic peer-to-peer recommendations have displaced brand marketing and search engines for product discovery in beauty, fashion, and lifestyle.</div></td>
+    </tr>
+    <tr>
+      <td><div class="app-name-sm" style="color:var(--white);">Amap</div><div class="app-mau">895M MAUs</div></td>
+      <td><div class="app-role" style="color:rgba(245,242,237,0.5);">Location intelligence</div><div class="app-desc-sm" style="color:rgba(245,242,237,0.65);">Navigation, local discovery, real-time traffic, and place context. The dominance of location services in China's digital life underscores how much daily experience is anchored to physical place and movement. 895M MAUs shows navigation rivals social in scale.</div></td>
+    </tr>
+  </table>
+</section>
+
+<!-- SECTION 03: CULTURAL NUANCES -->
+<section class="section" id="nuance">
+  <div class="section-num reveal">03 — Cultural nuances that must be designed for</div>
+  <h2 class="section-heading reveal reveal-delay-1">What the West <em style="color:#0a2fff;">misreads</em></h2>
+  <p class="intro-text reveal reveal-delay-2">These are not edge cases or localisation details. They are structural cultural facts that determine whether a product feels native or foreign to 1.4 billion people.</p>
+
+  <ul class="nuance-list reveal reveal-delay-3">
+    <li class="nuance-item">
+      <div class="nuance-marker">Mianzi</div>
+      <div>
+        <div class="nuance-content-title">Face, status, and social signalling</div>
+        <div class="nuance-content-body">Mianzi — social face — is perhaps the single most important driver of premium purchase behaviour. Chinese consumers pay a significant premium for products that confer status within their social circle. This shapes everything from device choice (Huawei's Mate series as a status signal in professional contexts) to how AI assistant outputs are framed. An AI that makes the user appear more capable, informed, or efficient generates stronger emotional value than one that merely saves time. Design for what the experience signals, not just what it does.</div>
+      </div>
+    </li>
+    <li class="nuance-item">
+      <div class="nuance-marker">Guochao</div>
+      <div>
+        <div class="nuance-content-title">Chinese cultural pride in domestic brands</div>
+        <div class="nuance-content-body">52% of Chinese consumers now prefer domestic brands over imports — a dramatic reversal from a decade ago when foreign brands conferred status. Huawei's market dominance (19.3% share in Jan 2025, up 27.7% YoY) is partly technical and partly cultural. HarmonyOS is explicitly positioned as a national technology achievement, independent of US infrastructure. For younger consumers, choosing Huawei is a statement. AIOS should amplify this by being overtly Chinese-native: Mandarin-first NLP, integration with Chinese platforms, understanding of Chinese cultural calendar and social events.</div>
+      </div>
+    </li>
+    <li class="nuance-item">
+      <div class="nuance-marker">Super App Gravity</div>
+      <div>
+        <div class="nuance-content-title">The expectation of total ecosystem integration</div>
+        <div class="nuance-content-body">Chinese users have been conditioned by WeChat to expect one interface to do everything. The implication for AIOS is profound: a fragmented, app-by-app AI experience will feel primitive. The benchmark isn't Siri — it's WeChat. Users expect AI to reach across all services, complete multi-step tasks (book a restaurant, pay, navigate, share to moments) in a single conversation, and maintain context across sessions without re-explaining their situation.</div>
+      </div>
+    </li>
+    <li class="nuance-item">
+      <div class="nuance-marker">Collective sharing</div>
+      <div>
+        <div class="nuance-content-title">Group-first information consumption and decision-making</div>
+        <div class="nuance-content-body">In a collectivistic culture, purchase decisions, travel plans, and product research are group activities. Chinese social media is built around peer validation and group consensus. AIOS features that surface what the user's social circle is doing, buying, or recommending will outperform purely individual recommendation engines. The social layer is not an add-on — it is the primary trust signal for product and content discovery.</div>
+      </div>
+    </li>
+    <li class="nuance-item">
+      <div class="nuance-marker">Privacy tension</div>
+      <div>
+        <div class="nuance-content-title">Willingness to share data in exchange for clear utility</div>
+        <div class="nuance-content-body">Chinese consumers are significantly more willing than their Western counterparts to share personal data with technology companies, provided they receive clear, immediate utility in return. However, awareness of privacy rights is growing rapidly, particularly among educated urban users. HarmonyOS 6 explicitly built anti-fraud AI, "anti-peep" screen protection, and privacy controls as headline features. AI that is transparent about what it knows and why will earn more trust than AI that hides its data model.</div>
+      </div>
+    </li>
+    <li class="nuance-item">
+      <div class="nuance-marker">Density + Speed</div>
+      <div>
+        <div class="nuance-content-title">High information density and interaction velocity</div>
+        <div class="nuance-content-body">Chinese UX norms favour information density that would feel overwhelming in Western markets. Apps show more content per screen, use smaller type, and layer more interactions per view. This reflects genuine user preference shaped by years of information-dense platform design. AIOS interfaces should not default to minimal Western aesthetics — they should be richly contextual, presenting multiple options and signals simultaneously rather than one-at-a-time guided flows.</div>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section">
+  <p class="quote-text">China is not a mobile market — it is the world's most advanced proof of concept for what ambient, integrated digital infrastructure becomes when it reaches full maturity</p>
+  <div class="quote-attr">AIOS Horizon Research · May 2026</div>
+</div>
+
+<!-- SECTION 04: OEM LANDSCAPE -->
+<section class="section" id="oems">
+  <div class="section-num reveal">04 — The OEM AI landscape</div>
+  <h2 class="section-heading reveal reveal-delay-1">Five players racing <em style="color:#0a2fff;">to own the OS layer</em></h2>
+  <p class="intro-text reveal reveal-delay-2">AI penetration in Chinese smartphones is projected to exceed 50% by 2027. Every major OEM has branded their AI assistant and restructured around AI as core product infrastructure. The battle is not for hardware — it is for the intelligence layer.</p>
+
+  <div class="oem-grid reveal reveal-delay-3">
+    <div class="oem-card dark-card">
+      <div class="oem-label">Market leader · 19.3% Jan 2025 share</div>
+      <div class="oem-name">Huawei</div>
+      <div class="oem-os">HarmonyOS 6 / Celia AI / HarmonySpace 6</div>
+      <div class="oem-body">The most vertically integrated AI ecosystem in China. Huawei controls silicon (Kirin 5G), OS (HarmonyOS), cloud (Pangu models), automotive cockpit (HarmonySpace), and wearables — a closed loop that no other Chinese OEM can match. HarmonyOS 6 ships 50+ AI agents. HarmonyOS 6.1 deepens cross-device and cross-app collaboration. The Claw AI agent sits above any app and executes tasks on command. The ambition is explicit: AI-native, full-scenario experience across every connected device.</div>
+      <ul class="feat-list">
+        <li><span class="feat-name">50+ AI agents</span><span class="feat-desc">Embedded at OS level, anticipating needs</span></li>
+        <li><span class="feat-name">HarmonySpace 6</span><span class="feat-desc">Automotive cockpit with DeepSeek / PanGu</span></li>
+        <li><span class="feat-name">Super Device</span><span class="feat-desc">Fluid handoff across phone, tablet, TV, PC</span></li>
+        <li><span class="feat-name">Claw AI agent</span><span class="feat-desc">Summoned above any app, any time</span></li>
+        <li><span class="feat-name">Anti-fraud + anti-peep AI</span><span class="feat-desc">Security as a proactive OS function</span></li>
+        <li><span class="feat-name">1B+ connected devices</span><span class="feat-desc">Largest HarmonyOS fleet globally</span></li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Vertical integration</span>
+        <span class="tag">AI-native OS</span>
+        <span class="tag">Automotive AI</span>
+        <span class="tag">National tech independence</span>
+      </div>
+    </div>
+
+    <div class="oem-card">
+      <div class="oem-label">Fastest growing · 30.5% revenue growth Q2 2025</div>
+      <div class="oem-name">Xiaomi</div>
+      <div class="oem-os">HyperOS / HyperMind / Xiaomi AI</div>
+      <div class="oem-body">Xiaomi's dual-track strategy — premium flagship plus ecosystem hardware (smart home, EVs, wearables) — gives HyperMind a broad surface to be relevant across. HyperMind added multimodal note-taking in early 2025 and integrates aggressively with Xiaomi's smart home devices. The EV launch (SU7) adds automotive to the ecosystem, meaning HyperOS now spans phone, home, and car.</div>
+      <ul class="feat-list">
+        <li><span class="feat-name">HyperMind</span><span class="feat-desc">Multimodal AI, note-taking, device control</span></li>
+        <li><span class="feat-name">Smart home integration</span><span class="feat-desc">Broadest IoT ecosystem of any OEM</span></li>
+        <li><span class="feat-name">Xiaomi SU7 EV</span><span class="feat-desc">Auto adds third pillar to HyperOS</span></li>
+        <li><span class="feat-name">AI photography</span><span class="feat-desc">Leading camera AI across all price tiers</span></li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Ecosystem breadth</span>
+        <span class="tag">Smart home + EV</span>
+        <span class="tag">Value + premium dual track</span>
+      </div>
+    </div>
+
+    <div class="oem-card">
+      <div class="oem-label">AI first-mover · DeepSeek integration</div>
+      <div class="oem-name">OPPO</div>
+      <div class="oem-os">ColorOS 15 / Super Xiaobu / AndesGPT</div>
+      <div class="oem-body">OPPO was first to integrate DeepSeek at OS level in its Find X8 series. "Super Xiaobu" unifies AI memory, assistant, and proactive suggestions into a single system-level AI that builds a dynamic user profile combining real-time context with long-term memory. OPPO and Google Cloud outlined an AIOS vision in January 2026 centred on memory, context, and privacy as the three defining axes.</div>
+      <ul class="feat-list">
+        <li><span class="feat-name">AndesGPT</span><span class="feat-desc">On-device generative image editing</span></li>
+        <li><span class="feat-name">AI Suggest</span><span class="feat-desc">Dynamic profile from memory + real-time context</span></li>
+        <li><span class="feat-name">DeepSeek integration</span><span class="feat-desc">First OEM at OS depth</span></li>
+        <li><span class="feat-name">Super Xiaobu</span><span class="feat-desc">Unified memory + assistant + suggestion</span></li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Memory-first AI</span>
+        <span class="tag">On-device LLM</span>
+        <span class="tag">Privacy-aware</span>
+      </div>
+    </div>
+
+    <div class="oem-card">
+      <div class="oem-label">Market share leader China Q3 2025</div>
+      <div class="oem-name">Vivo</div>
+      <div class="oem-os">BlueOS / OriginOS / Vivo AI</div>
+      <div class="oem-body">Vivo holds the strongest volume position in China with 17.2% share in Q3 2025. BlueOS assistant is focused on gaming latency optimisation, reflecting Vivo's core user base. Strong imaging AI and a distinctive design-first identity differentiate it in a crowded market. Less vertically integrated than Huawei but dominant in the mid-to-premium segment where AI features are becoming purchase criteria.</div>
+      <ul class="feat-list">
+        <li><span class="feat-name">BlueOS AI</span><span class="feat-desc">Gaming optimisation and latency intelligence</span></li>
+        <li><span class="feat-name">X200 imaging AI</span><span class="feat-desc">Zeiss partnership, DSLR-grade computational photo</span></li>
+        <li><span class="feat-name">Design identity</span><span class="feat-desc">Distinctive premium aesthetic</span></li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Volume leader</span>
+        <span class="tag">Gaming AI</span>
+        <span class="tag">Imaging-first</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: CROSS-DEVICE TOUCHPOINTS -->
+<section class="section section-black" id="touchpoints">
+  <div class="section-num reveal">05 — The cross-device experience today</div>
+  <h2 class="section-heading reveal reveal-delay-1" style="color:var(--white);">What exists now — <em>and where it breaks</em></h2>
+  <p class="intro-text intro-text-white reveal reveal-delay-2">Huawei's ecosystem spans five device classes. Today each works. The ambition — and the gap — is making them work as one. Here is what each touchpoint delivers today and what the experience friction is.</p>
+
+  <div class="ecosystem-grid reveal reveal-delay-3">
+    <div class="eco-cell">
+      <span class="eco-icon">📱</span>
+      <div class="eco-name">Phone</div>
+      <div class="eco-now">AI agents, multimodal input, live cards, anti-fraud, smart notifications, DeepSeek / PanGu models</div>
+      <div class="eco-future">The hub. Context broker for all other devices. Most mature AIOS touchpoint.</div>
+    </div>
+    <div class="eco-cell">
+      <span class="eco-icon">📲</span>
+      <div class="eco-name">Tablet</div>
+      <div class="eco-now">MatePad Pro: AI-powered note-taking, real-time translation, smart split-screen, Claw AI agent, productivity intelligence</div>
+      <div class="eco-future">Content creation and consumption. Cross-device handoff from phone is live but not seamless at context level.</div>
+    </div>
+    <div class="eco-cell">
+      <span class="eco-icon">⌚</span>
+      <div class="eco-name">Wearables</div>
+      <div class="eco-now">Watch Fit 4, FreeBuds Pro 4, FreeClip 2: health monitoring, voice AI, real-time translation, workout intelligence</div>
+      <div class="eco-future">Sensor data feeds into phone AI but wearable-native agency is limited. Health context should flow proactively.</div>
+    </div>
+    <div class="eco-cell">
+      <span class="eco-icon">🚗</span>
+      <div class="eco-name">In-car</div>
+      <div class="eco-now">HarmonySpace 6: MoLA hybrid model (DeepSeek + PanGu), system agent, vertical scenario agents, displayed at Auto China 2026</div>
+      <div class="eco-future">Most differentiated touchpoint. Cockpit is now a use-case architecture: seats, ADAS, audio, AI assistant as unified system.</div>
+    </div>
+    <div class="eco-cell">
+      <span class="eco-icon">💻</span>
+      <div class="eco-name">PC</div>
+      <div class="eco-now">HarmonyOS PC: Claw AI above any app, AI podcast transcription, web intelligence, text summarisation, format conversion</div>
+      <div class="eco-future">No longer requires Windows. Native HarmonyOS apps. Upgraded like a phone. Context should flow from phone seamlessly.</div>
+    </div>
+  </div>
+
+  <div class="tp-timeline reveal">
+    <div class="tp-row">
+      <div class="tp-icon">📱→📲</div>
+      <div class="tp-content">
+        <div class="tp-title">Phone to Tablet handoff</div>
+        <div class="tp-now">Now available</div>
+        <div class="tp-body">Super Device enables fluid file and control handoff across phone, tablet, TV and PC. Content transfers without interruption. App states can continue across screens. The engineering foundation is in place.</div>
+        <div class="tp-future">Gap: context — the AI doesn't yet understand why you moved to the bigger screen and adapt its behaviour accordingly. It transfers state, not intent.</div>
+      </div>
+    </div>
+    <div class="tp-row">
+      <div class="tp-icon">⌚→📱</div>
+      <div class="tp-content">
+        <div class="tp-title">Wearable to phone AI</div>
+        <div class="tp-now">Partially connected</div>
+        <div class="tp-body">Watch health data feeds into health apps on phone. Workout start on watch triggers stats on phone. Voice AI accessible via earphones. Real-time translation via FreeBuds Pro 4 is genuinely ambient.</div>
+        <div class="tp-future">Gap: health context is siloed from the broader AI agent. A 3-hour sleep reading shouldn't just appear in the health app — it should quietly influence meeting scheduling suggestions and morning routine intelligence.</div>
+      </div>
+    </div>
+    <div class="tp-row">
+      <div class="tp-icon">📱→🚗</div>
+      <div class="tp-content">
+        <div class="tp-title">Phone to car context</div>
+        <div class="tp-now">HarmonySpace 6 launched</div>
+        <div class="tp-body">HarmonySpace 6 uses DeepSeek and PanGu models to power system and vertical scenario agents across the cockpit. Displayed at Auto China 2026. Phone identity carries into the car. Navigation, music and communication continue without intervention.</div>
+        <div class="tp-future">Gap: proactive context. The car should know you left a meeting that ran long, suggest a different route, and pre-empt the dinner booking change — before you touch the screen.</div>
+      </div>
+    </div>
+    <div class="tp-row">
+      <div class="tp-icon">🏠→📱</div>
+      <div class="tp-content">
+        <div class="tp-title">Smart home to mobile AI</div>
+        <div class="tp-now">Smart home control via app</div>
+        <div class="tp-body">Huawei Smart Home integration allows control of connected devices via phone. AI can configure home scenes (leaving home, returning, sleeping). Voice triggers via device.</div>
+        <div class="tp-future">Gap: bidirectional intelligence. The home should inform the phone's AI model — departure time, energy usage, security state — not just receive commands from it.</div>
+      </div>
+    </div>
+    <div class="tp-row">
+      <div class="tp-icon">🌐</div>
+      <div class="tp-content">
+        <div class="tp-title">Super app ecosystem integration</div>
+        <div class="tp-now">WeChat mini-programs, Douyin, Alipay linked</div>
+        <div class="tp-body">HarmonyOS integrates with China's super app stack at the notification and payment layer. WeChat runs natively. Douyin and Alipay mini-programs operate within the ecosystem.</div>
+        <div class="tp-future">Gap: deep AIOS integration. An AI agent that can reach into WeChat to understand a conversation context, book from Meituan, and pay via Alipay — as a single natural-language request — does not yet exist. This is the horizon.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 06: THE EXPERIENCE OF TOMORROW -->
+<section class="section section-pink" id="tomorrow">
+  <div class="section-num reveal">06 — The experience of tomorrow</div>
+  <h2 class="section-heading reveal reveal-delay-1">AIOS: from <em>reactive to invisible</em></h2>
+  <p class="intro-text reveal reveal-delay-2" style="color:rgba(31,31,31,0.75);">The shift that defines the next five years is not more AI features — it is the move from AI you summon to AI that acts. The experience of tomorrow is one where the system understands your context, anticipates your need, and acts across your ecosystem before you form the request.</p>
+
+  <div class="tomorrow-grid reveal reveal-delay-3">
+    <div class="tomorrow-card a">
+      <div class="tomorrow-label">Morning scenario · 2027</div>
+      <div class="tomorrow-title">The day begins before you pick up your phone</div>
+      <div class="tomorrow-body">Your watch detects a poor sleep score. AIOS reduces the morning notification load, adjusts the first meeting reminder to 15 minutes earlier, and silently pre-conditions the car to a warmer cabin temperature. The phone's lock screen shows two cards: traffic is heavier than usual — leave at 8:15 — and your first meeting's pre-read has been summarised to three key points. You haven't touched a screen. The system has already done the cognitive labour of starting your day.</div>
+    </div>
+    <div class="tomorrow-card b">
+      <div class="tomorrow-label">Commerce scenario · 2027</div>
+      <div class="tomorrow-title">Buying is a single sentence, not a journey</div>
+      <div class="tomorrow-body">You're watching a Douyin live stream and mention out loud that you want the jacket the host is wearing. AIOS hears the context, cross-references your size profile, surfaces three options within your budget via Xiaohongshu peer reviews, and asks for confirmation. One tap — Alipay authenticates passively, the order is placed, the logistics are tracked. The entire transaction takes 12 seconds and one decision. No app-switching. No cart. No checkout flow.</div>
+    </div>
+    <div class="tomorrow-card a">
+      <div class="tomorrow-label">In-car scenario · 2027</div>
+      <div class="tomorrow-title">The cockpit anticipates the journey</div>
+      <div class="tomorrow-body">You're 20 minutes into a drive when your calendar pings — the meeting moved. The car's AI already knows from your calendar, reroutes automatically, sends an adjusted ETA to the host's WeChat, and adjusts the ambient lighting and music to a less stressful mode. HarmonySpace 6 agents are coordinating across cockpit, phone, and messaging simultaneously. The car isn't a display — it is an active participant in your day.</div>
+    </div>
+    <div class="tomorrow-card b">
+      <div class="tomorrow-label">Health scenario · 2027</div>
+      <div class="tomorrow-title">Wellness intelligence flows across every screen</div>
+      <div class="tomorrow-body">Watch detects elevated stress biometrics at 2pm during a long meeting chain. AIOS logs the pattern against the past 30 days and identifies that back-to-back meetings over 4 hours correlate with poor sleep the following night. That evening, the phone proactively blocks calendar time the following Thursday. The Health app surfaces the insight with three suggested behavioural changes — without you ever asking for a health report.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 07: STRATEGIC SIGNALS -->
+<section class="section section-black">
+  <div class="section-num reveal">07 — Six strategic signals</div>
+  <h2 class="section-heading reveal reveal-delay-1" style="color:var(--white);">What's shaping the <em>next three years</em></h2>
+
+  <div class="insight-grid reveal reveal-delay-2">
+    <div class="insight-card">
+      <div class="insight-num">Signal 01</div>
+      <div class="insight-title">AI phones hit 50% market penetration by 2027</div>
+      <div class="insight-body">The global penetration rate of AI mobile phones is projected to exceed 35% in 2026. China's domestic share reaches over 50% by 2027. The race is no longer "does your phone have AI" — it is "whose AI is most context-aware." OPPO, Xiaomi, Vivo, and Honor have all launched branded assistants in 2024–25. The differentiation window is closing.</div>
+      <div class="insight-tag">Source: Frost & Sullivan / 36Kr</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">Signal 02</div>
+      <div class="insight-title">The cockpit is becoming the most ambitious AI touchpoint</div>
+      <div class="insight-body">Auto China 2026 framed the Chinese in-car cockpit as "a complete use-case architecture combining seats, displays, ADAS, glazing, lighting, audio, AI assistant and comfort scenarios." Huawei's HarmonySpace 6, XPeng's AI OS, and dozens of new entrants are treating the car as the richest AI canvas available. Level 4 autonomous deployment begins in China in late 2026 — when the driver stops driving, the AI fills the silence.</div>
+      <div class="insight-tag">Source: Auto China 2026 / DVN</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">Signal 03</div>
+      <div class="insight-title">Memory and context become the primary battleground</div>
+      <div class="insight-body">OPPO's AIOS vision, Huawei's Celia reboots, and Honor's Magic AI all converge on the same architectural insight: the AI that wins is the one that knows the user best. Not the smartest model at query time — but the one that has accumulated the deepest contextual understanding across every interaction, device, and scenario over years. Long-term memory is the moat.</div>
+      <div class="insight-tag">Source: OPPO + Google Cloud, Jan 2026</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">Signal 04</div>
+      <div class="insight-title">Apple Intelligence has not reached China — creating a gap</div>
+      <div class="insight-body">Apple's larger Apple Intelligence push has yet to reach mainland China as of May 2026. This leaves a significant premium AI experience gap among iPhone users — which Chinese OEMs are racing to position against. Huawei, OPPO, Honor, and Xiaomi are all explicitly targeting the narrative of "the AI experience Apple hasn't delivered here." The opportunity is real and time-limited.</div>
+      <div class="insight-tag">Source: AI Certs, Dec 2025</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">Signal 05</div>
+      <div class="insight-title">Physical AI extends beyond the screen</div>
+      <div class="insight-body">XPeng is developing humanoid robots following a commercialisation path to 2027. Chery displayed Mornine humanoid robots at Auto China 2026. The boundary between mobile AI and physical AI is dissolving. The AIOS of tomorrow will orchestrate not just screens and speakers but robots, smart environments, and autonomous vehicles — with the phone as the persistent identity anchor in the centre.</div>
+      <div class="insight-tag">Source: Auto China 2026 / XPeng</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">Signal 06</div>
+      <div class="insight-title">DeepSeek as the model layer for the whole ecosystem</div>
+      <div class="insight-body">DeepSeek's emergence as a high-performance, cost-efficient LLM has rapidly become the de facto model choice for Chinese OEM integration. OPPO's ColorOS 15, Huawei's HarmonySpace 6, and others are running DeepSeek variants at model layer. Its openness and performance per compute unit make it uniquely suited to edge deployment on mobile silicon — enabling the always-on, privacy-aware AIOS that Chinese users are demanding.</div>
+      <div class="insight-tag">Source: ResearchInChina / 36Kr 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-title">
+      The AIOS<br>
+      <em>Horizon</em>
+    </div>
+    <div class="footer-info">
+      Research Report · May 2026<br>
+      China Mobile · Huawei · HarmonyOS<br>
+      OPPO · Xiaomi · Vivo · Honor<br>
+      Super apps · Cultural nuances<br>
+      Cross-device AIOS · Experience futures<br>
+      <br>
+      Sources: Dataconomy · ResearchInChina<br>
+      36Kr · CIW · Chozan · Meltwater<br>
+      Auto China 2026 · DVN · AI Certs
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 · AIOS Horizon · Research Brief</div>
+    <nav class="footer-nav">
+      <a href="#users">Users</a>
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#nuance">Culture</a>
+      <a href="#oems">OEMs</a>
+      <a href="#touchpoints">Touchpoints</a>
+      <a href="#tomorrow">Tomorrow</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
